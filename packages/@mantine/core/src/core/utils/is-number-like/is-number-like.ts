@@ -7,6 +7,10 @@ export function isNumberLike(value: unknown) {
     if (
       value.startsWith('calc(') ||
       value.startsWith('var(') ||
+      value.startsWith('min(') ||
+      value.startsWith('max(') ||
+      value.startsWith('clamp(') ||
+      value.startsWith('env(') ||
       (value.includes(' ') && value.trim() !== '')
     ) {
       return true;

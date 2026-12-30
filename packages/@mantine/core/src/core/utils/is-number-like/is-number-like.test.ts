@@ -44,6 +44,22 @@ describe('@mantine/core/isNumberLike', () => {
     expect(isNumberLike('1rem 0.5rem')).toBe(true);
   });
 
+  it.each([
+    'min(600px,90vw)',
+    'max(1rem,2vw)',
+    'clamp(1rem,2vw,3rem)',
+    'env(safe-area-inset-bottom)',
+  ])('returns true for CSS functions without spaces %s', (value) => {
+    expect(isNumberLike(value)).toBe(true);
+  });
+
+  it.each(['a\\(b\\)', 'absent,calc(510px)'])(
+    'returns false for theme key or fallback with parentheses %s',
+    (value) => {
+      expect(isNumberLike(value)).toBe(false);
+    }
+  );
+
   it('returns false for strings that do not start with number', () => {
     expect(isNumberLike('')).toBe(false);
     expect(isNumberLike(' ')).toBe(false);

@@ -25,6 +25,16 @@ describe('@mantine/core/get-size', () => {
     expect(getRadius('.5rem')).toBe('.5rem');
   });
 
+  it('handles CSS functions without spaces', () => {
+    expect(getSize('min(600px,90vw)', 'modal-size')).toBe('min(600px,90vw)');
+    expect(getSpacing('clamp(1rem,2vw,3rem)')).toBe('clamp(1rem,2vw,3rem)');
+    expect(getRadius('max(4px,1vw)')).toBe('max(4px,1vw)');
+    expect(getFontSize('clamp(1rem,2vw,3rem)')).toBe('clamp(1rem,2vw,3rem)');
+    expect(getSize('min(900px,480px,700px)')).toBe(
+      getSize('min(900px, 480px, 700px)')?.replaceAll(', ', ',')
+    );
+  });
+
   it('returns correct size with custom prefix', () => {
     expect(getSize('xs', 'test')).toBe('var(--test-xs)');
     expect(getSize('md', 'test')).toBe('var(--test-md)');
