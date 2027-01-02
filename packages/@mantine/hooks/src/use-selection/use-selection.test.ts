@@ -142,6 +142,33 @@ describe('@mantine/hooks/use-selection', () => {
     expect(result.current[1].isSomeSelected()).toBe(true);
   });
 
+  it('settles when data is derived on each render and selection is empty', () => {
+    const rows = [{ id: 1 }, { id: 2 }];
+    let renders = 0;
+    const { rerender, result } = renderHook(() => {
+      renders += 1;
+      if (renders > 10) {
+        throw new Error('Selection did not settle');
+      }
+
+      return useSelection({ data: rows.map((row) => row.id), resetSelectionOnDataChange: true });
+    });
+
+    rerender();
+    expect(result.current[0]).toStrictEqual([]);
+  });
+
+  it('resets a non-empty selection when data changes without changing length', () => {
+    const { result, rerender } = renderHook(
+      ({ data }) => useSelection({ data, resetSelectionOnDataChange: true }),
+      { initialProps: { data: [1, 2] } }
+    );
+
+    act(() => result.current[1].select(1));
+    rerender({ data: [3, 4] });
+    expect(result.current[0]).toStrictEqual([]);
+  });
+
   it('does not reset selection when data changes and resetSelectionOnDataChange is false', () => {
     const initialData = [1, 2, 3];
     const { result, rerender } = renderHook(
